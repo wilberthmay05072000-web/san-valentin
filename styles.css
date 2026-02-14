@@ -1,0 +1,102 @@
+*{
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    margin:0;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.screen{
+    display:none;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    max-width:420px;
+    width:90%;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+}
+
+.screen.active{
+    display:block;
+}
+
+input,select,button{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:10px;
+    border:1px solid #ccc;
+    font-size:16px;
+}
+
+button{
+    background:#ff4d6d;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#e63950;
+}
+
+.option-btn{
+    margin:10px 0;
+}
+
+#yesBtn{
+    position:relative;
+}
+
+.roulette-container{
+    width:200px;
+    height:200px;
+    border-radius:50%;
+    border:8px solid #ff4d6d;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:20px auto;
+}
+
+.roulette-wheel{
+    font-size:22px;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+.result{
+    font-size:22px;
+    font-weight:bold;
+    margin-top:15px;
+}
+
+.hidden{
+    display:none;
+}
+
+.gift{
+    font-size:60px;
+    cursor:pointer;
+}
+
+.countdown{
+    font-size:40px;
+    font-weight:bold;
+}
+
+img{
+    max-width:100%;
+    margin-top:15px;
+}

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Amor y Amistad 💖</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<!-- PANTALLA 1 -->
+<div class="screen active" id="s1">
+    <h2>💌 Bienvenido</h2>
+    <input id="name" placeholder="Ingresa tu nombre, porfis">
+    <select id="gender">
+        <option value="">Selecciona tu género</option>
+        <option value="f">Mujer</option>
+        <option value="m">Hombre</option>
+    </select>
+    <button onclick="toS2()">Continuar</button>
+</div>
+
+<!-- PANTALLA 2 -->
+<div class="screen" id="s2">
+    <h2>¿Cuánto me quieres, <span class="username"></span>? 😏</h2>
+    <button class="option-btn" onclick="hate()">Me caes mal</button>
+    <button class="option-btn" onclick="love()">Un chingoo 💖</button>
+</div>
+
+<!-- PANTALLA 3 -->
+<div class="screen" id="s3">
+    <h2 id="msg"></h2>
+    <img id="reactionImg">
+    <button onclick="show('s4')">Continuar</button>
+</div>
+
+<!-- PANTALLA 4 -->
+<div class="screen" id="s4">
+    <h2>¿Quieres terminar nuestra amistad? 😭</h2>
+    <button onclick="show('s5')">NO 💕</button>
+    <button id="yesBtn">Sí</button>
+</div>
+
+<!-- PANTALLA 5 RULETA -->
+<div class="screen" id="s5">
+    <h2>🎰 ¿Qué me vas a regalar?</h2>
+
+    <div class="roulette-container">
+        <div class="roulette-wheel" id="wheel">
+            🍬 🍫 🍪 🥨 🥤 ☕
+        </div>
+    </div>
+
+    <button onclick="spin()">Girar ruleta</button>
+    <div class="result" id="result"></div>
+
+    <button id="continueBtn" class="hidden" onclick="show('s6')">
+        Continuar ➡️
+    </button>
+</div>
+
+<!-- PANTALLA 6 -->
+<div class="screen" id="s6">
+    <h2>💌 Feliz día del amor y la amistad</h2>
+    <p>
+        <span class="username"></span>, Hoy quise escribirte estas palabras porque para mí eres alguien muy importante. Tal vez no siempre lo digo, pero te quiero mucho y valoro profundamente la persona que eres. Gracias por tu amistad, por los momentos compartidos, por las risas y también por estar presente incluso cuando las cosas no son fáciles. <br><br>
+Quiero que sepas algo muy claro: estoy para ti. En los días buenos y en los días difíciles, cuando necesites apoyo, alguien que te escuche o simplemente compañía, aquí voy a estar. No tienes que cargar todo solo(a); cuentas conmigo. <br>  <br>
+Sé que Chapingo es una etapa dura. La carrera es exigente, cansa física y mentalmente, y a veces puede hacerte dudar de ti. Pero quiero recordarte algo importante: sí puedes lograrlo. Si estás ahí es porque tienes la capacidad, la fuerza y la disciplina necesarias. No fue suerte, fue tu esfuerzo. <br> <br>
+Habrá días complicados, pero también habrá días en los que te sentirás orgulloso(a) de no haberte rendido. Confía en ti, incluso cuando todo parezca pesado. Yo confío en ti <span class="username"></span>, y sé que eres capaz de llegar hasta el final. <br> <br>
+Gracias por ser quien eres y por seguir adelante a pesar de todo. Te quiero mucho, y deseo de corazón que nunca olvides lo valioso(a) y fuerte que eres.
+
+    </p>
+    <button onclick="show('s7')">Tengo un regalo 🎁</button>
+</div>
+
+<!-- PANTALLA 7 -->
+<div class="screen" id="s7">
+    <h2>🎁 Abre tu regalo</h2>
+    <div class="gift" onclick="startCountdown()">🎁</div>
+    <div class="countdown" id="count"></div>
+    <img id="giftImg" style="display:none;">
+</div>
+
+<script>
+let userName = "";
+let userGender = "";
+
+function show(id){
+    document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+function updateNames(){
+    document.querySelectorAll(".username").forEach(e => e.innerText = userName);
+}
+
+function toS2(){
+    userName = document.getElementById("name").value;
+    userGender = document.getElementById("gender").value;
+
+    if(userName === "" || userGender === ""){
+        alert("Completa todo 😅");
+        return;
+    }
+
+    updateNames();
+    show("s2");
+}
+
+function hate(){
+    msg.innerText = "¿Cómo que te caigo mal wee 😤?";
+    reactionImg.src = "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExMWF4YTRxOHR3cnY2aDRtb2J0M2Z6bHlrOHJmaHB5eGp2emsybDAxbSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/98MaHVwJOmWMz4cz1K/giphy.gif";
+    show("s3");
+}
+
+function love(){
+    msg.innerText = "Qué lindo 🥹 yo también te quiero mucho 💖";
+    reactionImg.src = "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExYWh4YzdidnV2bmZ5ZHllOGpzcHRna2NxNHc5N3Z1NzV4dmxzZWFzaCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/OP4C9oeeSVIrwgFNAk/giphy.gif";
+    show("s3");
+}
+
+yesBtn.addEventListener("mouseover",()=>{
+    yesBtn.style.position="absolute";
+    yesBtn.style.top=Math.random()*80+"%";
+    yesBtn.style.left=Math.random()*80+"%";
+});
+
+function spin(){
+    const items=["Dulce","Chicle","Galleta","Sabrita","Migajas","Refresco","Café"];
+    const wheel=document.getElementById("wheel");
+    const result=document.getElementById("result");
+    const btn=document.getElementById("continueBtn");
+
+    btn.classList.add("hidden");
+    result.innerText="";
+    wheel.style.animation="spin .2s linear infinite";
+
+    setTimeout(()=>{
+        wheel.style.animation="none";
+        const r=items[Math.floor(Math.random()*items.length)];
+        result.innerText="🎉 Te toca regalarme: "+r;
+        btn.classList.remove("hidden");
+    },2000);
+}
+
+function startCountdown(){
+    let n = 5;
+    const count = document.getElementById("count");
+    const img = document.getElementById("giftImg");
+    img.style.display="none";
+
+    const i = setInterval(()=>{
+        count.innerText = n;
+        n--;
+        if(n < 0){
+            clearInterval(i);
+            count.innerText="🎁 ¡SORPRESA PARA TI! 🎁";
+
+            if(userGender === "f"){
+                img.src="flores.png";
+            } else {
+                img.src="coche.jpg";
+            }
+
+            img.style.display="block";
+        }
+    },1000);
+}
+</script>
+
+</body>
+</html>
